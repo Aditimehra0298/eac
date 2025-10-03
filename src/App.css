@@ -126,6 +126,22 @@ html {
   justify-content: center;
 }
 
+.hero-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #9EF2A5, #4CAF50);
+  color: #003366;
+  padding: 0.5rem 1.2rem;
+  border-radius: 25px;
+  font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 15px rgba(158, 242, 165, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
 .hero-title {
   font-size: clamp(1.8rem, 4vw, 3.2rem);
   font-weight: 700;
@@ -1067,15 +1083,17 @@ html {
 
 .cta-form-grid {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
+  grid-template-columns: 1fr 1fr;
   gap: 3rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .cta-left {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  justify-content: flex-start;
+  align-self: stretch;
 }
 
 .cta-right {
@@ -1083,6 +1101,10 @@ html {
   border-radius: 24px;
   padding: 2.5rem;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-self: stretch;
 }
 
 /* Contact Info Card */
@@ -1192,6 +1214,93 @@ html {
 .cta-benefit-item svg {
   flex-shrink: 0;
   stroke: #4ade80;
+}
+
+/* Connect With Us Card */
+.cta-connect-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 2rem;
+}
+
+.cta-connect-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1.5rem;
+}
+
+.cta-connect-options {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.cta-connect-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.cta-connect-option:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.cta-connect-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cta-connect-whatsapp {
+  background: rgba(37, 211, 102, 0.2);
+  color: #25D366;
+}
+
+.cta-connect-call {
+  background: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.cta-connect-email {
+  background: rgba(234, 67, 53, 0.2);
+  color: #ea4335;
+}
+
+.cta-connect-content {
+  flex: 1;
+  text-align: center;
+}
+
+.cta-connect-content h5 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.25rem;
+}
+
+.cta-connect-content p {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
 }
 
 /* Form Styles */
@@ -1349,6 +1458,31 @@ html {
   .cta-benefits-title {
     font-size: 1.25rem;
   }
+  
+  .cta-connect-title {
+    font-size: 1.25rem;
+  }
+  
+  .cta-connect-options {
+    gap: 0.5rem;
+  }
+  
+  .cta-connect-option {
+    padding: 0.75rem 0.5rem;
+  }
+  
+  .cta-connect-icon {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .cta-connect-content h5 {
+    font-size: 0.8rem;
+  }
+  
+  .cta-connect-content p {
+    font-size: 0.7rem;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1374,7 +1508,8 @@ html {
   }
   
   .cta-info-card,
-  .cta-benefits-card {
+  .cta-benefits-card,
+  .cta-connect-card {
     padding: 1.5rem;
   }
   
@@ -1385,6 +1520,27 @@ html {
   
   .cta-contact-value {
     font-size: 1rem;
+  }
+  
+  .cta-connect-options {
+    gap: 0.25rem;
+  }
+  
+  .cta-connect-option {
+    padding: 0.5rem 0.25rem;
+  }
+  
+  .cta-connect-icon {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .cta-connect-content h5 {
+    font-size: 0.75rem;
+  }
+  
+  .cta-connect-content p {
+    font-size: 0.65rem;
   }
 }
 
@@ -1911,6 +2067,11 @@ html {
   }
 }
 @media (max-width: 1200px) {
+  .hero-badge {
+    font-size: clamp(0.7rem, 1.1vw, 0.85rem);
+    padding: 0.4rem 1rem;
+  }
+
   .hero-title {
     font-size: clamp(2.5rem, 5.5vw, 4rem);
   }
@@ -2088,6 +2249,12 @@ html {
   
   .video-container {
     border-radius: 12px;
+  }
+
+  .hero-badge {
+    font-size: clamp(0.65rem, 1vw, 0.8rem);
+    padding: 0.35rem 0.9rem;
+    margin-bottom: 0.8rem;
   }
 
   .hero-title {
@@ -2345,6 +2512,12 @@ html {
     padding: 7rem 0 1.5rem;
   }
 
+  .hero-badge {
+    font-size: clamp(0.6rem, 0.9vw, 0.75rem);
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 0.6rem;
+  }
+
   .hero-title {
     font-size: clamp(1.8rem, 5vw, 2.5rem);
     margin-bottom: 1.5rem;
@@ -2489,6 +2662,12 @@ html {
 @media (max-width: 360px) {
   .container {
     padding: 0 0.8rem;
+  }
+
+  .hero-badge {
+    font-size: 0.55rem;
+    padding: 0.25rem 0.7rem;
+    margin-bottom: 0.5rem;
   }
 
   .hero-title {
@@ -3186,74 +3365,127 @@ a.modal-contact-value:hover {
   }
 }
 
-/* Floating WhatsApp Button */
-.whatsapp-float {
+/* Floating Contact Buttons */
+.floating-buttons {
   position: fixed;
   bottom: 30px;
   right: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 9999;
+}
+
+.whatsapp-float,
+.call-float,
+.gmail-float {
   width: 60px;
   height: 60px;
-  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-  z-index: 9999;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   transition: all 0.3s ease;
-  animation: whatsappPulse 2s infinite;
   cursor: pointer;
   text-decoration: none;
+  animation: buttonPulse 3s infinite;
 }
 
-.whatsapp-float:hover {
+.whatsapp-float {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+}
+
+.call-float {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+}
+
+.gmail-float {
+  background: linear-gradient(135deg, #ea4335 0%, #d93025 100%);
+  box-shadow: 0 4px 20px rgba(234, 67, 53, 0.4);
+}
+
+.whatsapp-float:hover,
+.call-float:hover,
+.gmail-float:hover {
   transform: scale(1.1);
-  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
   animation: none;
 }
 
-.whatsapp-icon {
+.whatsapp-float:hover {
+  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+}
+
+.call-float:hover {
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.6);
+}
+
+.gmail-float:hover {
+  box-shadow: 0 8px 30px rgba(234, 67, 53, 0.6);
+}
+
+.whatsapp-icon,
+.call-icon,
+.gmail-icon {
   width: 35px;
   height: 35px;
   color: white;
 }
 
-@keyframes whatsappPulse {
+@keyframes buttonPulse {
   0% {
-    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   }
   50% {
-    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4), 0 0 0 10px rgba(37, 211, 102, 0.1), 0 0 0 20px rgba(37, 211, 102, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 0 8px rgba(0, 0, 0, 0.1);
   }
   100% {
-    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   }
 }
 
-/* Responsive WhatsApp Button */
+/* Responsive Floating Buttons */
 @media (max-width: 768px) {
-  .whatsapp-float {
-    width: 55px;
-    height: 55px;
+  .floating-buttons {
     bottom: 20px;
     right: 20px;
+    gap: 12px;
   }
   
-  .whatsapp-icon {
+  .whatsapp-float,
+  .call-float,
+  .gmail-float {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .whatsapp-icon,
+  .call-icon,
+  .gmail-icon {
     width: 30px;
     height: 30px;
   }
 }
 
 @media (max-width: 480px) {
-  .whatsapp-float {
-    width: 50px;
-    height: 50px;
+  .floating-buttons {
     bottom: 15px;
     right: 15px;
+    gap: 10px;
   }
   
-  .whatsapp-icon {
+  .whatsapp-float,
+  .call-float,
+  .gmail-float {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .whatsapp-icon,
+  .call-icon,
+  .gmail-icon {
     width: 28px;
     height: 28px;
   }
